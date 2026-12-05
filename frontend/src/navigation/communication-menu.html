@@ -1,7 +1,5 @@
 <header class="mode-header">
-    <a [href]="project.url('communicationMenu')">
-        <i class="fa-solid fa-comments"></i> NW Communication
-    </a>
+    <a [href]="project.url('communicationMenu')"> <i class="fa-solid fa-comments"></i> NW Communication </a>
     <div>
         <a class="switch-mode" [href]="project.url('menuSelect')">
             <i class="fa-solid fa-table-cells-large"></i> メニュー切替
@@ -36,9 +34,7 @@
         </a>
     </div>
     <div class="communication-footer">
-        <a [href]="project.url('menuSelect')">
-            <i class="fa-solid fa-arrow-left"></i> 利用メニュー選択へ戻る
-        </a>
+        <a [href]="project.url('menuSelect')"> <i class="fa-solid fa-arrow-left"></i> 利用メニュー選択へ戻る </a>
         <form [action]="project.url('logout')" method="get">
             <button>ログアウト</button>
         </form>

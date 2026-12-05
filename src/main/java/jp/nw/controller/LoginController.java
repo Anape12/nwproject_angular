@@ -17,6 +17,7 @@ import jp.nw.base.BaseModel;
 import jp.nw.domain.user.PermissionAction;
 import jp.nw.entity.UserEntity;
 import jp.nw.model.AuthenticationLogic;
+import jp.nw.model.ErrorMessageLogic;
 import jp.nw.util.PermissionCheckUtil;
 import jp.nw.util.SecurityToken;
 
@@ -51,9 +52,9 @@ public class LoginController extends HttpServlet {
 		if ("json".equals(request.getParameter("format"))) {
 			String message = "";
 			if ("1".equals(request.getParameter("sessionInvalid"))) {
-				message = jp.nw.model.ErrorMessageLogic.get(jp.nw.model.ErrorCode.APP_128);
+				message = ErrorMessageLogic.get(jp.nw.model.ErrorCode.APP_128);
 			} else if ("1".equals(request.getParameter("windowInvalid"))) {
-				message = jp.nw.model.ErrorMessageLogic.get(jp.nw.model.ErrorCode.APP_129);
+				message = ErrorMessageLogic.get(jp.nw.model.ErrorCode.APP_129);
 			}
 			writeJson(response, Map.of("message", message));
 			return;
@@ -111,7 +112,7 @@ public class LoginController extends HttpServlet {
 		if (!isTokenUpdated) {
 			this.baseModel.writeInfo("トークン更新失敗");
 			// ログイン失敗
-			writeLoginFailure(response, jp.nw.model.ErrorMessageLogic.get(jp.nw.model.ErrorCode.APP_134));
+			writeLoginFailure(response, ErrorMessageLogic.get(jp.nw.model.ErrorCode.APP_134));
 			return;
 		}
 
@@ -128,11 +129,12 @@ public class LoginController extends HttpServlet {
 						: "ログイン成功（一般）");
 		String destination = request.getContextPath()
 				+ (result.forcePasswordChange() ? "/ChangePassword?loginFresh=1" : "/MenuSelect?loginFresh=1");
+
 		if ("json".equals(request.getParameter("format"))) {
 			writeJson(response, Map.of("destination", destination));
-		} else {
-			response.sendRedirect(destination);
 		}
+
+		response.sendRedirect(destination);
 	}
 
 	private void writeLoginFailure(HttpServletResponse response, String message) throws IOException {

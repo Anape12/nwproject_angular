@@ -3,9 +3,19 @@ import { AiCharacterAdminComponent } from "./admin/ai-character-admin";
 import { AttendanceComponent } from "./attendance/attendance";
 import { AuditLogComponent } from "./admin/audit-log";
 import { ChatRoomComponent } from "./communication/chat-room";
-import { ChatCreateComponent, ChatListComponent, ChatMembersComponent, ThreadListComponent } from "./communication/communication-pages";
+import {
+    ChatCreateComponent,
+    ChatListComponent,
+    ChatMembersComponent,
+    ThreadListComponent,
+} from "./communication/communication-pages";
 import { ExternalAppComponent } from "./integrations/external-app";
-import { CommunicationMenuComponent, HeaderComponent, MenuSelectComponent, prepareStaticPage } from "./navigation/navigation";
+import {
+    CommunicationMenuComponent,
+    HeaderComponent,
+    MenuSelectComponent,
+    prepareStaticPage,
+} from "./navigation/navigation";
 import { PortalComponent } from "./navigation/portal";
 import { ReportApprovalComponent } from "./reports/report-approval";
 import { ReportWriteComponent } from "./reports/report-write";
@@ -58,7 +68,7 @@ async function startPage(): Promise<void> {
     if (page) {
         initializeServerProgress();
         try {
-            if (!await prepareStaticPage(page)) return;
+            if (!(await prepareStaticPage(page))) return;
         } catch {
             page.setAttribute("role", "alert");
             page.textContent = "画面を読み込めませんでした。ページを再読み込みしてください。";

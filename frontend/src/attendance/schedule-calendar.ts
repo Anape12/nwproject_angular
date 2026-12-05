@@ -44,9 +44,12 @@ export class ScheduleCalendarComponent {
     readonly attachments: { id: string; name: string }[] = JSON.parse(this.data["attachments"] || "[]");
     readonly allDay = signal(this.event?.allDay ?? false);
     readonly colors = [
-        { id: "#1a73e8", label: "ブルー" }, { id: "#188038", label: "グリーン" },
-        { id: "#d93025", label: "レッド" }, { id: "#9334e6", label: "パープル" },
-        { id: "#f9ab00", label: "オレンジ" }, { id: "#5f6368", label: "グレー" },
+        { id: "#1a73e8", label: "ブルー" },
+        { id: "#188038", label: "グリーン" },
+        { id: "#d93025", label: "レッド" },
+        { id: "#9334e6", label: "パープル" },
+        { id: "#f9ab00", label: "オレンジ" },
+        { id: "#5f6368", label: "グレー" },
     ];
 
     constructor() {

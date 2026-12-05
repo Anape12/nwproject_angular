@@ -9,13 +9,21 @@
         <p>Copyright tomi pre All Rights Reserved.</p>
     </section>
     @if (!readMode) {
-        <table id="grid">
-            <thead><tr><th scope="col">Name</th><th scope="col">Age</th></tr></thead>
-            <tbody>
-                @for (name of sampleRows; track name) {
-                    <tr><td>{{ name }}</td><td>99</td></tr>
-                }
-            </tbody>
-        </table>
+    <table id="grid">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Age</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (name of sampleRows; track name) {
+            <tr>
+                <td>{{ name }}</td>
+                <td>99</td>
+            </tr>
+            }
+        </tbody>
+    </table>
     }
 </main>

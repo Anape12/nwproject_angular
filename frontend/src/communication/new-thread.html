@@ -5,13 +5,7 @@
         <form confirmUpdate="この内容でスレッドを作成しますか？" [action]="project.url('threadCreate')" method="post">
             <div class="form-group">
                 <label for="title">タイトル</label>
-                <input
-                    type="text"
-                    id="title"
-                    name="title"
-                    placeholder="スレッドタイトルを入力してください"
-                    required
-                />
+                <input type="text" id="title" name="title" placeholder="スレッドタイトルを入力してください" required />
             </div>
 
             <div class="form-group">
@@ -21,7 +15,8 @@
                     name="content"
                     rows="8"
                     placeholder="質問内容や相談内容を入力してください"
-                    required></textarea>
+                    required
+                ></textarea>
             </div>
 
             <div class="button-area">

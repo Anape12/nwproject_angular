@@ -89,10 +89,13 @@ export class ChatRoomComponent {
             const scrollTop = area.scrollTop;
             const nearBottom = area.scrollHeight - area.clientHeight - scrollTop <= 80;
             this.messages.set(messages);
-            afterNextRender(() => {
-                if (nearBottom) this.scrollToBottom();
-                else area.scrollTop = scrollTop;
-            }, { injector: this.injector });
+            afterNextRender(
+                () => {
+                    if (nearBottom) this.scrollToBottom();
+                    else area.scrollTop = scrollTop;
+                },
+                { injector: this.injector }
+            );
         } catch {
             // The next poll retries without replacing the visible messages.
         } finally {

@@ -31,8 +31,10 @@ export class ConfirmUpdateDirective {
         this.dialog?.destroy();
         const dialog = this.container.createComponent(CustomDialogComponent);
         this.dialog = dialog;
-        const submitter = event.submitter instanceof HTMLButtonElement || event.submitter instanceof HTMLInputElement
-            ? event.submitter : null;
+        const submitter =
+            event.submitter instanceof HTMLButtonElement || event.submitter instanceof HTMLInputElement
+                ? event.submitter
+                : null;
         const label = (submitter instanceof HTMLInputElement ? submitter.value : submitter?.textContent)?.trim();
         dialog.setInput("title", "更新の確認");
         dialog.setInput("message", this.confirmUpdate || `「${label || "この操作"}」を実行しますか？`);

@@ -6,9 +6,11 @@ type Query = URLSearchParams | Record<string, string | number>;
 type RequestOptions = RequestInit & { query?: Query; json?: boolean };
 
 function searchParams(query?: Query): URLSearchParams {
-    return new URLSearchParams(query instanceof URLSearchParams
-        ? query
-        : Object.entries(query ?? {}).map(([key, value]) => [key, String(value)]));
+    return new URLSearchParams(
+        query instanceof URLSearchParams
+            ? query
+            : Object.entries(query ?? {}).map(([key, value]) => [key, String(value)])
+    );
 }
 
 class ProjectRequest {

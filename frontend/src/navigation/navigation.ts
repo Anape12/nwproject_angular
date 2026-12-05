@@ -34,7 +34,8 @@ export async function prepareStaticPage(host: HTMLElement): Promise<boolean> {
     initializeLoginContext(loginContext);
     if (host.hasAttribute("data-page-json")) {
         const content = await projectRequest.loadPageData<Record<string, unknown>>(
-            "current", new URLSearchParams(location.search),
+            "current",
+            new URLSearchParams(location.search)
         );
         if (!content) return false;
         setPageData(host, content);
@@ -49,8 +50,7 @@ function setPageData(host: HTMLElement, data: Record<string, unknown>): void {
 }
 
 function readNavigationData() {
-    const { firstName, lastName, loggedIn } =
-        inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.dataset;
+    const { firstName, lastName, loggedIn } = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.dataset;
 
     return {
         firstName: firstName ?? "",

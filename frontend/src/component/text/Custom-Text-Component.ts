@@ -1,4 +1,4 @@
-import { Component, Input, signal } from "@angular/core";
+import { Component, Input, output, signal } from "@angular/core";
 import { CustomPopupComponent } from "../popup/Custom-Popup-Component";
 
 import { CustomTextType } from "./Custom-Text-Type";
@@ -15,12 +15,15 @@ export class CustomTextComponent {
     @Input() textType = "text";
     @Input() inputId = "";
     @Input() content = "";
+    @Input() placeholder = "";
     @Input() required = false;
     @Input() maxLength: number | null = null;
     @Input() autocomplete: string | null = null;
     @Input() variant: "primary" | "secondary" | "danger" = "primary";
     @Input() customType: string | null = "NORMAL";
 
+    /** 入力値の変更を親コンポーネントへ通知する。 */
+    readonly valueChange = output<string>();
     readonly errorMessage = signal<string | null>(null);
 
     public onFocus(): void {
@@ -37,7 +40,6 @@ export class CustomTextComponent {
      * @param inputValue
      */
     public outValueCheck(inputValue: string): void {
-
         // エラーメッセージを初期化
         this.errorMessage.set(null);
 
@@ -65,10 +67,8 @@ export class CustomTextComponent {
         return false;
     }
 
-
     // バリデーションチェックの参考：https://qiita.com/teshimaaaaa1101/items/1494906d04ab7c5f667d
     // テキストのタイプにより、フォーカスアウト時のチェックを実施する（構想：テキストのタイプ（半角英数字・全角文字・数字の場合カンマ区切り・全角数値を半角数値に））
     // 入力中の文字から、残り5文字とかになったら後何文字入力できるかを表示する（構想：残り文字数の表示）
     // 他の値との整合性チェック（時刻の場合、前後の逆転チェック・新規登録ではユーザー入力されているがパスワードが無い場合は強調表示とか）
-
 }

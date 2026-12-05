@@ -143,6 +143,12 @@ npm run format:check
 npx prettier --write "frontend/src/shared/login-context.ts"
 ```
 
+# Angular 資産の整形
+
+```bash
+npx prettier --write "frontend/src/**/*.{ts,html,css}"
+```
+
 # Flyway 実行
 
 適用状況の確認、実行、失敗時の注意点は [DB マイグレーションの適用](docs/database-migrations.md) にまとめています。通常のマイグレーションで `docker compose down -v` は実行しません。

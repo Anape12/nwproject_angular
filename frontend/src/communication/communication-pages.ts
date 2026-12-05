@@ -8,8 +8,9 @@ function pageAttributes(): DOMStringMap {
 function loadRows<T>(route: "threadList" | "chatList") {
     const rows = signal<T[] | null>(null);
     const failed = signal(false);
-    void projectRequest.loadPageData<T[]>(route, new URLSearchParams(location.search))
-        .then(value => rows.set(value))
+    void projectRequest
+        .loadPageData<T[]>(route, new URLSearchParams(location.search))
+        .then((value) => rows.set(value))
         .catch(() => failed.set(true));
     return { rows, failed };
 }

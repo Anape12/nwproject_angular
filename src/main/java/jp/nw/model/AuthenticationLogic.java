@@ -30,7 +30,9 @@ public class AuthenticationLogic {
     private static final ZoneId DATABASE_ZONE = ZoneId.of("Asia/Tokyo");
 
     public Result authenticate(String userId, String rawPassword, HttpServletRequest request) {
+
         DBBase db = new DBBase();
+
         try (Connection con = db.getConnection()) {
             con.setAutoCommit(false);
             try {

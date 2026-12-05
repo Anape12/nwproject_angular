@@ -5,8 +5,13 @@ type View = "database" | "java";
 interface Table {
     name: string;
     columns: {
-        name: string; type: string; size: number; nullable: boolean; primaryKey: boolean;
-        defaultValue: string | null; remarks: string | null;
+        name: string;
+        type: string;
+        size: number;
+        nullable: boolean;
+        primaryKey: boolean;
+        defaultValue: string | null;
+        remarks: string | null;
     }[];
 }
 interface JavaClass {
@@ -42,16 +47,22 @@ export class ReverseEngineeringComponent implements OnInit {
     private readonly java = signal<JavaStructure | null>(null);
     private requestId = 0;
 
-    readonly items = computed(() => this.view() === "database" ? this.database()?.tables ?? [] : this.java()?.classes ?? []);
+    readonly items = computed(() =>
+        this.view() === "database" ? this.database()?.tables ?? [] : this.java()?.classes ?? []
+    );
     readonly filtered = computed(() => {
         const term = this.search().trim().toLocaleLowerCase();
-        return this.items().filter(item =>
-            item.name.toLocaleLowerCase().includes(term) || ("columns" in item
-                ? item.columns.some(column => column.name.toLocaleLowerCase().includes(term))
-                : item.packageName.toLocaleLowerCase().includes(term)));
+        return this.items().filter(
+            (item) =>
+                item.name.toLocaleLowerCase().includes(term) ||
+                ("columns" in item
+                    ? item.columns.some((column) => column.name.toLocaleLowerCase().includes(term))
+                    : item.packageName.toLocaleLowerCase().includes(term))
+        );
     });
-    readonly selected = computed(() =>
-        this.filtered().find(item => item.name === this.selectedName()) ?? this.filtered().at(0));
+    readonly selected = computed(
+        () => this.filtered().find((item) => item.name === this.selectedName()) ?? this.filtered().at(0)
+    );
     readonly selectedTable = computed(() => {
         const item = this.selected();
         return item && "columns" in item ? item : null;
@@ -65,21 +76,23 @@ export class ReverseEngineeringComponent implements OnInit {
         if (!name) return [];
         if (this.view() === "database") {
             return (this.database()?.relations ?? [])
-                .filter(rel => rel.fromTable === name || rel.toTable === name)
-                .map(rel => ({
+                .filter((rel) => rel.fromTable === name || rel.toTable === name)
+                .map((rel) => ({
                     neighbour: rel.fromTable === name ? rel.toTable : rel.fromTable,
                     label: `${rel.fromTable}.${rel.fromColumn} → ${rel.toTable}.${rel.toColumn} (FK)`,
                 }));
         }
         return (this.java()?.relations ?? [])
-            .filter(rel => rel.from === name || rel.to === name)
-            .map(rel => ({
+            .filter((rel) => rel.from === name || rel.to === name)
+            .map((rel) => ({
                 neighbour: rel.from === name ? rel.to : rel.from,
                 label: `${this.shortName(rel.from)} → ${this.shortName(rel.to)} (${rel.kind})`,
             }));
     });
-    readonly neighbours = computed(() => [...new Set(this.relations().map(rel => rel.neighbour))].slice(0, 8));
-    readonly height = computed(() => this.neighbours().length ? Math.max(250, this.neighbours().length * 58 + 40) : 200);
+    readonly neighbours = computed(() => [...new Set(this.relations().map((rel) => rel.neighbour))].slice(0, 8));
+    readonly height = computed(() =>
+        this.neighbours().length ? Math.max(250, this.neighbours().length * 58 + 40) : 200
+    );
 
     ngOnInit(): void {
         void this.load("database");
@@ -121,7 +134,7 @@ export class ReverseEngineeringComponent implements OnInit {
         const selected = this.selected()?.name ?? null;
         this.search.set(value);
         const filtered = this.filtered();
-        this.selectedName.set(filtered.some(item => item.name === selected) ? selected : filtered[0]?.name ?? null);
+        this.selectedName.set(filtered.some((item) => item.name === selected) ? selected : filtered[0]?.name ?? null);
     }
 
     shortName(name: string): string {
@@ -137,7 +150,9 @@ export class ReverseEngineeringComponent implements OnInit {
         const view = this.view();
         const structure = view === "database" ? this.database() : this.java();
         if (!structure) return;
-        const url = URL.createObjectURL(new Blob([JSON.stringify(structure, null, 2)], { type: "application/json;charset=utf-8" }));
+        const url = URL.createObjectURL(
+            new Blob([JSON.stringify(structure, null, 2)], { type: "application/json;charset=utf-8" })
+        );
         const link = document.createElement("a");
         link.href = url;
         link.download = "nwproject-" + view + "-reverse.json";

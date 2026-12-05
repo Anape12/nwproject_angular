@@ -24,9 +24,7 @@ export class ChangePasswordComponent {
             for (const [key, value] of new FormData(form)) {
                 if (typeof value === "string") body.append(key, value);
             }
-            const response = await projectRequest.request("changePassword", { json: true,
-                method: "POST", body,
-            });
+            const response = await projectRequest.request("changePassword", { json: true, method: "POST", body });
             if (response.redirected) {
                 location.assign(response.url);
                 return;

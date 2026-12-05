@@ -7,27 +7,30 @@
         <a class="chat-secondary-btn" [href]="project.url('chatList')">戻る</a>
     </div>
     @if (errorMessage()) {
-        <p class="chat-error" role="alert">{{ errorMessage() }}</p>
+    <p class="chat-error" role="alert">{{ errorMessage() }}</p>
     }
     <div class="chat-user-list">
         @for (user of users; track user.userId) {
-            <form class="chat-user-item" method="post" [action]="project.url('chatCreate')"
-                (submit)="create($event, user.userId)">
-                <div class="channel-icon">{{ user.ai ? "AI" : "👤" }}</div>
-                <div class="chat-user-info">
-                    <strong>
-                        {{ user.lastName }} {{ user.firstName }}
-                        @if (user.ai) {
-                            <span class="ai-user-badge">AI</span>
-                        }
-                    </strong>
-                    <span>{{ user.userId }}</span>
-                </div>
-                <input type="hidden" name="targetUserId" [value]="user.userId" />
-                <button class="chat-start-btn" type="submit" [disabled]="submitting()">チャットを開始</button>
-            </form>
+        <form
+            class="chat-user-item"
+            method="post"
+            [action]="project.url('chatCreate')"
+            (submit)="create($event, user.userId)"
+        >
+            <div class="channel-icon">{{ user.ai ? "AI" : "👤" }}</div>
+            <div class="chat-user-info">
+                <strong>
+                    {{ user.lastName }} {{ user.firstName }} @if (user.ai) {
+                    <span class="ai-user-badge">AI</span>
+                    }
+                </strong>
+                <span>{{ user.userId }}</span>
+            </div>
+            <input type="hidden" name="targetUserId" [value]="user.userId" />
+            <button class="chat-start-btn" type="submit" [disabled]="submitting()">チャットを開始</button>
+        </form>
         } @empty {
-            <p class="chat-empty">チャットを開始できるユーザーがいません。</p>
+        <p class="chat-empty">チャットを開始できるユーザーがいません。</p>
         }
     </div>
 </main>

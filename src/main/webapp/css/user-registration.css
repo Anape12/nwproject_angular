@@ -1,1 +1,239 @@
-*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#1f2937;font-family:"Yu Gothic","Meiryo",sans-serif}.registration-page{max-width:980px;margin:0 auto;padding:36px 24px 60px}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}.page-heading h1{margin:2px 0 8px;font-size:30px}.page-heading p{margin:0;color:#667085}.eyebrow{color:#1d6fdc!important;font-size:12px;font-weight:700;letter-spacing:.12em}.registration-card{overflow:hidden;border:1px solid #e1e6ee;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(31,41,55,.07)}.registration-card section{padding:28px 32px;border-bottom:1px solid #e8ebf0}.section-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}.section-heading>span{display:flex;flex:none;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;color:#fff;background:#1d6fdc;font-weight:700}.section-heading h2{margin:1px 0 4px;font-size:18px}.section-heading p{margin:0;color:#667085;font-size:13px}.form-grid{display:grid;gap:20px 24px;padding-left:44px}.two-columns{grid-template-columns:1fr 1fr}.full-width{grid-column:1/-1}.expiration-field{max-width:50%}.registration-card label{display:block;font-size:13px;font-weight:700}.registration-card input,.registration-card select{display:block;width:100%;height:44px;margin-top:8px;padding:0 12px;border:1px solid #cbd2dc;border-radius:8px;background:#fff;color:#1f2937;font:inherit}.registration-card input:focus,.registration-card select:focus{outline:3px solid #d6e7ff;border-color:#1d6fdc}.registration-card small{display:block;margin-top:6px;color:#667085;font-size:11px;font-weight:400}.required{margin-left:6px;padding:2px 5px;border-radius:4px;color:#b42318;background:#fee4e2;font-size:10px}.password-field{display:flex;position:relative}.password-field input{padding-right:58px}.visibility-button{position:absolute;right:5px;bottom:5px;height:34px;border:0;border-radius:6px;color:#1d6fdc;background:#eef5ff;cursor:pointer}.submit-area{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 32px;background:#fafbfc}.submit-area p{margin:0;color:#667085;font-size:13px}.primary-button,.secondary-button{border:0;border-radius:8px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}.primary-button{color:#fff;background:#1d6fdc}.primary-button:hover{background:#185fbb}.secondary-button{border:1px solid #cbd2dc;color:#344054;background:#fff}.notice{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:14px 17px;border-radius:9px;font-weight:600}.notice span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff}.notice.success{color:#137333;background:#e6f4ea}.notice.success span{background:#188038}.notice.error{color:#b42318;background:#fee4e2}.notice.error span{background:#d92d20}@media(max-width:720px){.registration-page{padding:24px 14px}.page-heading{align-items:flex-start}.registration-card section{padding:24px 18px}.form-grid{padding-left:0}.two-columns{grid-template-columns:1fr}.full-width{grid-column:auto}.expiration-field{max-width:none}.submit-area{align-items:stretch;flex-direction:column}.primary-button{width:100%}}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #f5f7fa;
+    color: #1f2937;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+}
+.registration-page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+}
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+.page-heading h1 {
+    margin: 2px 0 8px;
+    font-size: 30px;
+}
+.page-heading p {
+    margin: 0;
+    color: #667085;
+}
+.eyebrow {
+    color: #1d6fdc !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+.registration-card {
+    overflow: hidden;
+    border: 1px solid #e1e6ee;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(31, 41, 55, 0.07);
+}
+.registration-card section {
+    padding: 28px 32px;
+    border-bottom: 1px solid #e8ebf0;
+}
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.section-heading > span {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #fff;
+    background: #1d6fdc;
+    font-weight: 700;
+}
+.section-heading h2 {
+    margin: 1px 0 4px;
+    font-size: 18px;
+}
+.section-heading p {
+    margin: 0;
+    color: #667085;
+    font-size: 13px;
+}
+.form-grid {
+    display: grid;
+    gap: 20px 24px;
+    padding-left: 44px;
+}
+.two-columns {
+    grid-template-columns: 1fr 1fr;
+}
+.full-width {
+    grid-column: 1/-1;
+}
+.expiration-field {
+    max-width: 50%;
+}
+.registration-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+.registration-card input,
+.registration-card select {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin-top: 8px;
+    padding: 0 12px;
+    border: 1px solid #cbd2dc;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+}
+.registration-card input:focus,
+.registration-card select:focus {
+    outline: 3px solid #d6e7ff;
+    border-color: #1d6fdc;
+}
+.registration-card small {
+    display: block;
+    margin-top: 6px;
+    color: #667085;
+    font-size: 11px;
+    font-weight: 400;
+}
+.required {
+    margin-left: 6px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #b42318;
+    background: #fee4e2;
+    font-size: 10px;
+}
+.password-field {
+    display: flex;
+    position: relative;
+}
+.password-field input {
+    padding-right: 58px;
+}
+.visibility-button {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    height: 34px;
+    border: 0;
+    border-radius: 6px;
+    color: #1d6fdc;
+    background: #eef5ff;
+    cursor: pointer;
+}
+.submit-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 32px;
+    background: #fafbfc;
+}
+.submit-area p {
+    margin: 0;
+    color: #667085;
+    font-size: 13px;
+}
+.primary-button,
+.secondary-button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.primary-button {
+    color: #fff;
+    background: #1d6fdc;
+}
+.primary-button:hover {
+    background: #185fbb;
+}
+.secondary-button {
+    border: 1px solid #cbd2dc;
+    color: #344054;
+    background: #fff;
+}
+.notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 14px 17px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+.notice span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+}
+.notice.success {
+    color: #137333;
+    background: #e6f4ea;
+}
+.notice.success span {
+    background: #188038;
+}
+.notice.error {
+    color: #b42318;
+    background: #fee4e2;
+}
+.notice.error span {
+    background: #d92d20;
+}
+@media (max-width: 720px) {
+    .registration-page {
+        padding: 24px 14px;
+    }
+    .page-heading {
+        align-items: flex-start;
+    }
+    .registration-card section {
+        padding: 24px 18px;
+    }
+    .form-grid {
+        padding-left: 0;
+    }
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+    .full-width {
+        grid-column: auto;
+    }
+    .expiration-field {
+        max-width: none;
+    }
+    .submit-area {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .primary-button {
+        width: 100%;
+    }
+}
